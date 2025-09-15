@@ -21,8 +21,13 @@ public class Subject {
     //métodos: 
     public ArrayList<Course> getCourses() {
         return courses;
+    }
+
+    public String getIdSubject() {
+        return idSubject;
     } 
 
+    
     
     
 

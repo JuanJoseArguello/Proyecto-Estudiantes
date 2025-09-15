@@ -2,6 +2,7 @@ package model;
 
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 
 public class Student extends Person{
 
@@ -20,6 +21,19 @@ public class Student extends Person{
     public void setBirthDate(LocalDate birthDate) {
         this.birthDate = birthDate;
     }
+
+    @Override
+    public ArrayList<Subject> getSubjects() {
+        // TODO Auto-generated method stub
+        return super.getSubjects();
+    }
+
+    
+
+
+
+    
+
 
     
 }

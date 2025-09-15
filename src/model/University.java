@@ -37,10 +37,21 @@ public class University {
         return false; 
     }
 
-    public 
+    public Student getStudent(String email){
+        for (Student s : students) {
+            if (email != null && email==s.getMail()) {  
+                return s;  
+            }   
+        }
+        return null; 
+    }
 
-    public void registerCourse(String subject, String idCourse){
-
+    public void registerSubject(String idSubject, String idCourse, String email){
+        for (Subject sub : subjects) {
+            if (idSubject!=null&&idSubject==sub.getIdSubject()) {
+                getStudent(email).getSubjects().add(sub); 
+            }
+        }
     }
 
 }
