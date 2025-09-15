@@ -23,6 +23,7 @@ public class Subject {
         return courses;
     }
 
+<<<<<<< HEAD
     public String getSubjectName() {
         return subjectName;
     }
@@ -37,8 +38,13 @@ public class Subject {
 
     public void setIdSubject(String idSubject) {
         this.idSubject = idSubject;
+=======
+    public String getIdSubject() {
+        return idSubject;
+>>>>>>> 8c6434d420e3d9b88d4f69c892263d6347d15e15
     } 
 
+    
     
     
 

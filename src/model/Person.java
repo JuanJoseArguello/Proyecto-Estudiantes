@@ -8,7 +8,7 @@ public class Person {
     private String id;
     private String mail;  
     private String password; 
-    private ArrayList<Course> courses;
+    private ArrayList<Subject> subjects;
 
     //constructor: 
 
@@ -19,9 +19,12 @@ public class Person {
         this.password = password;
     }
 
+    public Person(ArrayList<Subject> subjects) {
+        this.subjects = subjects;
+    }
 
-    public ArrayList<Course> getCourses() {
-        return courses;
+    public ArrayList<Subject> getSubjects() {
+        return subjects;
     }
 
 
@@ -61,7 +64,13 @@ public class Person {
 
     public void setPassword(String password) {
         this.password = password;
-    } 
+    }
+
+    public void setSubjects(ArrayList<Subject> subjects) {
+        this.subjects = subjects;
+    }
+    
+    
 
     
 
