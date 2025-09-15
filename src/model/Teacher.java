@@ -2,6 +2,11 @@ package model;
 
 public class Teacher {
     private String area;
+
+    public Teacher(String name, String id, String mail, String password, String area) {
+        super (name, id, mail, password);
+        this.area = area;
+    }
     public String getArea() {
         return area;
     }

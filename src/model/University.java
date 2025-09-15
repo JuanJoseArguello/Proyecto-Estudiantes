@@ -8,47 +8,52 @@ import model.loaders.TeacherLoader;
 
 public class University {
 
-    //atributos: 
+    // atributos:
     ArrayList<Subject> subjects;
     ArrayList<Student> students;
     ArrayList<Teacher> teachers;
 
-    //constructor: 
+    // constructor:
     public University() {
-        
+
         this.subjects = SubjectLoader.loadSubjects("src/Persistence/Subjects.txt");
-        this.students = StudentLoader.loadStudents("src/Persistence/Students.txt"); 
-        this.teachers = TeacherLoader.loadTeachers("src/Persistence/Teachers.txt"); 
+        this.students = StudentLoader.loadStudents("src/Persistence/Students.txt");
+        this.teachers = TeacherLoader.loadTeachers("src/Persistence/Teachers.txt");
 
-    } 
+    }
 
-    //métodos: 
+    // métodos:
 
     public ArrayList<Subject> getSubjects() {
         return subjects;
     }
 
-    public Boolean searchEmailAndPassword(String email, String password){
+    public Boolean searchEmailAndPassword(String email, String password) {
         for (Student s : students) {
-            if (s!=null && s.getMail()==email && s.getPassword()==password) {
-                return true; 
+            if (s != null && s.getMail() == email && s.getPassword() == password) {
+                return true;
             }
         }
-        return false; 
+        return false;
     }
 
-    public 
+    public
 
-    public void registerCourse(String subject, String idCourse){
+    public void registerCourse(String subject, String idCourse) {
+
+    }
+
+    public void cancelCourse(String subject, String idCourse) {
         for (Subject s : subjects) {
-            if (s.getName()==subject) {
-                s.addCourse(idCourse);
-                break;
-                
+            if (s.getIdSubject() == subject) {
+                for (Course c : s.getCourses()) {
+                    if (c.getIdCourse() == Byte.parseByte(idCourse)) {
+                        s.getCourses().remove(c);
+                        break;
+                    }
+                }
             }
-            
         }
-
     }
 
 }
