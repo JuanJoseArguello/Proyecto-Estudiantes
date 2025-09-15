@@ -40,6 +40,14 @@ public class University {
     public 
 
     public void registerCourse(String subject, String idCourse){
+        for (Subject s : subjects) {
+            if (s.getName()==subject) {
+                s.addCourse(idCourse);
+                break;
+                
+            }
+            
+        }
 
     }
 
