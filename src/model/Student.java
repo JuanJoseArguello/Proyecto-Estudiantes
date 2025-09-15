@@ -14,14 +14,6 @@ public class Student extends Person{
         this.birthDate = birthDate;
     }
 
-    
-
-    public Student(ArrayList<Subject> subjects) {
-        super(subjects);
-    }
-
-
-
     //métodos: 
     public LocalDate getBirthDate() {
         return birthDate;

@@ -25,7 +25,7 @@ public class StudentLoader {
             }
             
         } catch (Exception e) {
-            System.out.println("Error leyendo el archivo: "+e.getMessage());
+            System.out.println("Error leyendo el archivo en estudiante: "+e.getMessage());
         }
         return students; 
     }

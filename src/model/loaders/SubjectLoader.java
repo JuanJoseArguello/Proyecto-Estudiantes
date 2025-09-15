@@ -28,7 +28,7 @@ public class SubjectLoader {
             }
             
         } catch (Exception e) {
-            System.out.println("Error leyendo el archivo: "+e.getMessage());
+            System.out.println("Error leyendo el archivo en materia: "+e.getMessage());
         }
         return subjects; 
     }

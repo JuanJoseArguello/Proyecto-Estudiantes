@@ -18,13 +18,11 @@ public class TeacherLoader {
                 String mail = values[2]; 
                 String password = values[3]; 
                 String area= values[4]; 
-                
-
                 teachers.add(new Teacher(name, id, mail, password, area)); 
             }
             
         } catch (Exception e) {
-            System.out.println("Error leyendo el archivo: "+e.getMessage());
+            System.out.println("Error leyendo el archivo en profesor: "+e.getMessage());
         }
         return teachers; 
     }

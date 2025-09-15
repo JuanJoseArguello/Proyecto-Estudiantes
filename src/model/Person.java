@@ -23,6 +23,8 @@ public class Person {
         this.subjects = subjects;
     }
 
+
+
     public ArrayList<Subject> getSubjects() {
         return subjects;
     }
