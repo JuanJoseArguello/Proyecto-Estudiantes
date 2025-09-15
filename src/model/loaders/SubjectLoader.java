@@ -23,8 +23,8 @@ public class SubjectLoader {
                 Course course1 = new Course(Byte.parseByte(values[4])); 
                 ArrayList<Course> courses = new ArrayList<>(); 
                 courses.add(course); 
-                courses.add(course); 
-                subjects.add(new Subject(subjectName,idSubject,  credits, courses)); 
+                courses.add(course1); 
+                subjects.add(new Subject(subjectName,idSubject, credits, courses)); 
             }
             
         } catch (Exception e) {

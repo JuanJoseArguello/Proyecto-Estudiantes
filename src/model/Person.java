@@ -8,7 +8,7 @@ public class Person {
     private String id;
     private String mail;  
     private String password; 
-    private ArrayList<Subject> subjects;
+    private ArrayList<Subject> subjects= new ArrayList<>();
 
     //constructor: 
 
@@ -70,14 +70,11 @@ public class Person {
         this.subjects = subjects;
     }
     
-    
-
-    
-
-    
-
-    
-
-    
-    
+    public String showSubjects(){
+        StringBuilder subjectsBuilder = new StringBuilder(); 
+        for (Subject subject : subjects) {
+            subjectsBuilder.append(subject.getSubjectName()).append("\n"); 
+        }
+        return subjectsBuilder.toString(); 
+    }  
 }

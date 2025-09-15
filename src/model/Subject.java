@@ -18,6 +18,8 @@ public class Subject {
         this.courses = courses; 
     }
 
+    public Subject(){}
+
     //métodos: 
     public ArrayList<Course> getCourses() {
         return courses;
@@ -25,14 +27,17 @@ public class Subject {
 
     public String getIdSubject() {
         return idSubject;
+    }
+
+    public void setCourses(ArrayList<Course> courses) {
+        this.courses = courses;
+    }
+
+    public String getSubjectName() {
+        return subjectName;
     } 
 
-    
-    
-    
-
-
-
-    
-    
+    public void showSubject(){
+        System.out.println(subjectName);
+    }    
 }

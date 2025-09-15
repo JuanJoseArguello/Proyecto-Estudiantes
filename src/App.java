@@ -1,29 +1,32 @@
 import java.util.Scanner;
 
+import javax.swing.JOptionPane;
+
+import model.University;
+
 public class App {
+    private static University u = new University(); 
     public static void main(String[] args) {
         menu(); 
     }
 
     public static void menu(){
-        Scanner sc = new Scanner(System.in); 
-        System.out.println("""
-                Desea ingresar como: 
-                1. Estudiante.
-                2. Profesor. 
-                3. Cerrar programa.
-                """);
-        String op = sc.nextLine(); 
+        String options = """
+                Eliga como desea ingresar: 
+                1. Como estudiante. 
+                2. Como profesor. 
+                3. Salir. 
+                """;
+        String op = JOptionPane.showInputDialog(options); 
         switch (op) {
             case "1":
-                    //loginStudent()
+                String email = JOptionPane.showInputDialog("Ingrese el email"); 
+                String password = JOptionPane.showInputDialog("Ingrese la contraseña"); 
+                u.searchEmailAndPassword(email, password); 
                 break;
-            case "3":
-                    //loginTeacher()
-                break;
+        
             default:
                 break;
         }
-
     }
 }

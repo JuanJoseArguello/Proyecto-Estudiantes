@@ -14,6 +14,14 @@ public class Student extends Person{
         this.birthDate = birthDate;
     }
 
+    
+
+    public Student(ArrayList<Subject> subjects) {
+        super(subjects);
+    }
+
+
+
     //métodos: 
     public LocalDate getBirthDate() {
         return birthDate;
@@ -27,6 +35,18 @@ public class Student extends Person{
         // TODO Auto-generated method stub
         return super.getSubjects();
     }
+
+
+
+    @Override
+    public String showSubjects() {
+        // TODO Auto-generated method stub
+        return super.showSubjects();
+    }
+
+    
+
+    
 
     
 
