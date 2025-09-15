@@ -17,13 +17,14 @@ public class SubjectLoader {
             while ((line = br.readLine())!= null) {
                 String[] values = line.split(","); 
                 String subjectName = values[0]; 
-                byte credits = Byte.parseByte(values[1]);
-                Course course = new Course(Byte.parseByte(values[2])); //últimos valores del txt son para el array de cursos
-                Course course1 = new Course(Byte.parseByte(values[3])); 
+                String idSubject = values[1]; 
+                byte credits = Byte.parseByte(values[2]);
+                Course course = new Course(Byte.parseByte(values[3])); //últimos valores del txt son para el array de cursos
+                Course course1 = new Course(Byte.parseByte(values[4])); 
                 ArrayList<Course> courses = new ArrayList<>(); 
                 courses.add(course); 
                 courses.add(course); 
-                subjects.add(new Subject(subjectName, credits, courses)); 
+                subjects.add(new Subject(subjectName,idSubject,  credits, courses)); 
             }
             
         } catch (Exception e) {

@@ -6,12 +6,14 @@ public class Subject {
 
     //atributos: 
     String subjectName; 
+    String idSubject; 
     byte credits; 
     ArrayList<Course> courses; 
 
     //constructor: 
-    public Subject(String subjectName, byte credits, ArrayList<Course> courses ) {
+    public Subject(String subjectName,String idSubject,  byte credits, ArrayList<Course> courses ) {
         this.subjectName = subjectName;
+        this.idSubject= idSubject; 
         this.credits = credits;
         this.courses = courses; 
     }
