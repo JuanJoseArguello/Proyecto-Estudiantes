@@ -2,24 +2,25 @@ package model;
 
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 
-public class Student {
+public class Student extends Person{
 
     //atributos: 
-    private String mail;
     private LocalDate birthDate; 
 
+    public Student(String name, String id, ArrayList<Course> cursos, String mail, LocalDate birthDate) {
+        super(name, id, mail, cursos);
+        this.birthDate = birthDate;
+    }
+
     //métodos: 
-    public String getMail() {
-        return mail;
-    }
-    public void setMail(String mail) {
-        this.mail = mail;
-    }
     public LocalDate getBirthDate() {
         return birthDate;
     }
-    public void setFechaNacimiento(LocalDate birthDate) {
+    public void setBirthDate(LocalDate birthDate) {
         this.birthDate = birthDate;
     }
+
+    
 }
