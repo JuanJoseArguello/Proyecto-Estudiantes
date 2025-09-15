@@ -1,7 +1,5 @@
 package model;
 
-import java.util.ArrayList;
-
 public class Teacher extends Person{
 
     //atributos: 
@@ -15,8 +13,8 @@ public class Teacher extends Person{
         return area;
     }
 
-    public Teacher(String name, String id, String mail, ArrayList<Course> cursos, String area) {
-        super(name, id, mail, cursos);
+    public Teacher(String name, String id, String mail,String password, String area) {
+        super(name, id, mail, password);
         this.area = area;
     }
 

@@ -7,19 +7,21 @@ public class Person {
     private String name; // nombre completo
     private String id;
     private String mail;  
-    private ArrayList<Course> cursos;
+    private String password; 
+    private ArrayList<Course> courses;
 
     //constructor: 
-    public Person(String name, String id, String mail, ArrayList<Course> cursos) {
+
+    public Person(String name, String id, String mail, String password) {
         this.name = name;
         this.id = id;
         this.mail = mail;
-        this.cursos = cursos;
+        this.password = password;
     }
 
 
-    public ArrayList<Course> getCursos() {
-        return cursos;
+    public ArrayList<Course> getCourses() {
+        return courses;
     }
 
 
@@ -52,10 +54,16 @@ public class Person {
         this.mail = mail;
     }
 
+    public String getPassword() {
+        return password;
+    }
 
-    public void setCursos(ArrayList<Course> cursos) {
-        this.cursos = cursos;
+
+    public void setPassword(String password) {
+        this.password = password;
     } 
+
+    
 
     
 

@@ -1,5 +1,7 @@
 package VIEW;
 
-public class UniversityGUI {
+import javax.swing.JFrame;
+
+public class UniversityGUI extends JFrame {
     
 }
