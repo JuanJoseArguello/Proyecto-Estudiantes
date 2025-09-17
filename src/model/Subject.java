@@ -48,5 +48,17 @@ public class Subject {
 
     public void showSubject(){
         System.out.println(subjectName);
+    }
+
+    public byte getCredits() {
+        return credits;
     }    
+    
+    public String showCourses(){
+        StringBuilder subjectsBuilder = new StringBuilder(); 
+        for (Course c : courses) {
+            subjectsBuilder.append("Grupo: "+c.getIdCourse()).append("\n"); 
+        }
+        return subjectsBuilder.toString(); 
+    }  
 }

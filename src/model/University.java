@@ -2,6 +2,8 @@ package model;
 
 import java.util.ArrayList;
 
+import javax.swing.JOptionPane;
+
 import model.loaders.StudentLoader;
 import model.loaders.SubjectLoader;
 import model.loaders.TeacherLoader;
@@ -30,7 +32,7 @@ public class University {
 
     public Boolean searchEmailAndPassword(String email, String password) {
         for (Student s : students) {
-            if (s != null && s.getMail() == email && s.getPassword() == password) {
+            if (s != null && s.getMail().equals(email)  && s.getPassword().equals(password)) {
                 return true;
             }
         }
@@ -74,11 +76,11 @@ public class University {
         return null;
     }
 
-    public void registerSubject(String idSubject, String idCourse, String email) {
+    public void registerSubject(String idSubject, String idCourse, String email){
         Subject subject = new Subject();
-        subject = getSubject(idSubject); // extrea la materia de la subjects y la guarda;
-        subject.getCourses().add(getCourse(getSubject(idSubject), idCourse)); // se añade a la matería el curso deseado
-        getStudent(email).getSubjects().add(subject); // guarda esa materia en subjects de Student
+        subject = getSubject(idSubject); //extrea la materia de la subjects y la guarda; 
+        subject.getCourses().add(getCourse(getSubject(idSubject), idCourse)); // se añade a la matería el curso deseado 
+        getStudent(email).getSubjects().add(subject); //guarda esa materia en subjects de Student
     }
 
     public Course getCourse(Subject sub, String idCourse) {
@@ -90,12 +92,37 @@ public class University {
         return null;
     }
 
-    public void cancelSubject(String email, String idSubject) {
-        getStudent(email).getSubjects().remove(getSubject(idSubject));
+    public void cancelSubject(String email, String idSubject){
+        getStudent(email).getSubjects().remove(getSubject(idSubject)); 
     }
 
     public String showSubjectsStudents(String email) {
         return getStudent(email).showSubjects();
+    }   
+
+    public String showSubjects(){
+        StringBuilder subjectsBuilder = new StringBuilder(); 
+        for (Subject subject : subjects) {
+            subjectsBuilder.append(subject.getSubjectName()).append("| ID: "+subject.getIdSubject()+"| creditos: "+subject.getCredits()+" ").append("\n"); 
+        }
+        return subjectsBuilder.toString(); 
+    }  
+
+    public String showCoursesOfSubject(String idSubject){
+        return getSubject(idSubject).showCourses(); 
+    }  
+
+    public static void main(String[] args) {
+        University u = new University(); 
+        JOptionPane.showMessageDialog(null, u.showSubjects(), null, 0);
+    }
+
+    public String showRegisterSubjects(String email){
+        StringBuilder subjectsBuilder = new StringBuilder(); 
+        for (Subject sub : getStudent(email).getSubjects()) {
+            subjectsBuilder.append(sub.getSubjectName()+" Grupo: "+sub.getCourses().get(1).getIdCourse()).append("\n"); 
+        }
+        return subjectsBuilder.toString(); 
     }
 
 }
