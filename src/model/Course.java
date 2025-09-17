@@ -5,7 +5,7 @@ import java.util.ArrayList;
 
 public class Course {
     //atributos: 
-    private byte IdCourse; 
+    private byte IdCourse; //número de grupo
     private String horario;
 
 
