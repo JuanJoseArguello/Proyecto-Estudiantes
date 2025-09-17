@@ -37,45 +37,64 @@ public class University {
         return false;
     }
 
-    public Student getStudent(String email){
-        for (Student s : students) {
-            if (email != null && email.equals(s.getMail())) {  
-                return s;  
-            }   
+    public void searchEmailAndPasswordTeacher(String email, String password) {
+        for (Teacher t : teachers) {
+            if (t.getMail().equals(email) && t.getPassword().equals(password)) {
+                javax.swing.JOptionPane.showMessageDialog(null, t.toString());
+                return;
+            }
         }
-        return null; 
+        javax.swing.JOptionPane.showMessageDialog(null, "Profesor no encontrado.");
     }
 
-    public Subject getSubject(String idSubject){
-        for (Subject subject : subjects) {
-            if (idSubject!=null&&idSubject.equals(subject.getIdSubject())) {
-                return subject; 
+    public Student getStudent(String email) {
+        for (Student s : students) {
+            if (email != null && email.equals(s.getMail())) {
+                return s;
             }
         }
         return null;
     }
 
-    public void registerSubject(String idSubject, String idCourse, String email){
-        Subject subject = new Subject();
-        subject = getSubject(idSubject); //extrea la materia de la subjects y la guarda; 
-        subject.getCourses().add(getCourse(getSubject(idSubject), idCourse)); // se añade a la matería el curso deseado 
-        getStudent(email).getSubjects().add(subject); //guarda esa materia en subjects de Student
-    }
-
-    public Course getCourse(Subject sub, String idCourse){
-        for (Course course : sub.getCourses()) {
-            if (idCourse != null && idCourse.equals(Byte.toString(course.getIdCourse())) ) {
-                return course; 
+    public Teacher getTeacher(String email) {
+        for (Teacher t : teachers) {
+            if (email != null && email.equals(t.getMail())) {
+                return t;
             }
         }
-        return null; 
+        return null;
     }
 
-    public void cancelSubject(String email, String idSubject){
-        getStudent(email).getSubjects().remove(getSubject(idSubject)); 
+    public Subject getSubject(String idSubject) {
+        for (Subject subject : subjects) {
+            if (idSubject != null && idSubject.equals(subject.getIdSubject())) {
+                return subject;
+            }
+        }
+        return null;
     }
 
-    public String showSubjectsStudents(String email){
+    public void registerSubject(String idSubject, String idCourse, String email) {
+        Subject subject = new Subject();
+        subject = getSubject(idSubject); // extrea la materia de la subjects y la guarda;
+        subject.getCourses().add(getCourse(getSubject(idSubject), idCourse)); // se añade a la matería el curso deseado
+        getStudent(email).getSubjects().add(subject); // guarda esa materia en subjects de Student
+    }
+
+    public Course getCourse(Subject sub, String idCourse) {
+        for (Course course : sub.getCourses()) {
+            if (idCourse != null && idCourse.equals(Byte.toString(course.getIdCourse()))) {
+                return course;
+            }
+        }
+        return null;
+    }
+
+    public void cancelSubject(String email, String idSubject) {
+        getStudent(email).getSubjects().remove(getSubject(idSubject));
+    }
+
+    public String showSubjectsStudents(String email) {
         return getStudent(email).showSubjects();
     }
 

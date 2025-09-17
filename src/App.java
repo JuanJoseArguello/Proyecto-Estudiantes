@@ -24,7 +24,11 @@ public class App {
                 String password = JOptionPane.showInputDialog("Ingrese la contraseña"); 
                 u.searchEmailAndPassword(email, password); 
                 break;
-        
+            case "2":
+                String emailTeacher = JOptionPane.showInputDialog("Ingrese el email"); 
+                String passwordTeacher = JOptionPane.showInputDialog("Ingrese la contraseña"); 
+                u.searchEmailAndPasswordTeacher(emailTeacher, passwordTeacher); 
+                break;
             default:
                 break;
         }
