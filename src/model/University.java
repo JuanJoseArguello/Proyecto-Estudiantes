@@ -76,11 +76,12 @@ public class University {
         return null;
     }
 
-    public void registerSubject(String idSubject, String idCourse, String email){
+     public String registerSubject(String idSubject, String idCourse, String email){
         Subject subject = new Subject();
         subject = getSubject(idSubject); //extrea la materia de la subjects y la guarda; 
         subject.getCourses().add(getCourse(getSubject(idSubject), idCourse)); // se añade a la matería el curso deseado 
         getStudent(email).getSubjects().add(subject); //guarda esa materia en subjects de Student
+        return "Materia inscrita"; 
     }
 
     public Course getCourse(Subject sub, String idCourse) {
@@ -92,8 +93,9 @@ public class University {
         return null;
     }
 
-    public void cancelSubject(String email, String idSubject){
+    public String cancelSubject(String email, String idSubject){
         getStudent(email).getSubjects().remove(getSubject(idSubject)); 
+        return "Materia cancelada"; 
     }
 
     public String showSubjectsStudents(String email) {
