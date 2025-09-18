@@ -1,12 +1,13 @@
 package model;
 
 import java.util.ArrayList;
-
 import javax.swing.JOptionPane;
 
 import model.loaders.StudentLoader;
 import model.loaders.SubjectLoader;
 import model.loaders.TeacherLoader;
+import model.ErroresUniversidad.MateriaNoExisteException;
+import model.ErroresUniversidad.SinMateriasInscritasException;
 
 public class University {
 
@@ -17,11 +18,9 @@ public class University {
 
     // constructor:
     public University() {
-
         this.subjects = SubjectLoader.loadSubjects("src/Persistence/Subjects.txt");
         this.students = StudentLoader.loadStudents("src/Persistence/Students.txt");
         this.teachers = TeacherLoader.loadTeachers("src/Persistence/Teachers.txt");
-
     }
 
     // métodos:
@@ -32,7 +31,7 @@ public class University {
 
     public Boolean searchEmailAndPassword(String email, String password) {
         for (Student s : students) {
-            if (s != null && s.getMail().equals(email)  && s.getPassword().equals(password)) {
+            if (s != null && s.getMail().equals(email) && s.getPassword().equals(password)) {
                 return true;
             }
         }
@@ -76,12 +75,21 @@ public class University {
         return null;
     }
 
-     public String registerSubject(String idSubject, String idCourse, String email){
-        Subject subject = new Subject();
-        subject = getSubject(idSubject); //extrea la materia de la subjects y la guarda; 
-        subject.getCourses().add(getCourse(getSubject(idSubject), idCourse)); // se añade a la matería el curso deseado 
-        getStudent(email).getSubjects().add(subject); //guarda esa materia en subjects de Student
-        return "Materia inscrita"; 
+    /**
+     * Registra una materia para un estudiante.
+     * Lanza excepción si la materia no existe.
+     */
+    public String registerSubject(String idSubject, String idCourse, String email)
+            throws MateriaNoExisteException {
+        Subject subject = getSubject(idSubject);
+        if (subject == null) {
+            throw new MateriaNoExisteException(
+                "Materia con código '" + idSubject + "' no existe. Intente de nuevo."
+            );
+        }
+        subject.getCourses().add(getCourse(getSubject(idSubject), idCourse));
+        getStudent(email).getSubjects().add(subject);
+        return "Materia inscrita";
     }
 
     public Course getCourse(Subject sub, String idCourse) {
@@ -93,38 +101,52 @@ public class University {
         return null;
     }
 
-    public String cancelSubject(String email, String idSubject){
-        getStudent(email).getSubjects().remove(getSubject(idSubject)); 
-        return "Materia cancelada"; 
+    /**
+     * Cancela una materia para un estudiante.
+     * Lanza excepción si no hay materias inscritas.
+     */
+    public String cancelSubject(String email, String idSubject)
+            throws SinMateriasInscritasException {
+        Student estudiante = getStudent(email);
+        if (estudiante.getSubjects().isEmpty()) {
+            throw new SinMateriasInscritasException(
+                "No tienes materias inscritas, no puedes cancelar ninguna."
+            );
+        }
+        estudiante.getSubjects().remove(getSubject(idSubject));
+        return "Materia cancelada";
     }
 
     public String showSubjectsStudents(String email) {
         return getStudent(email).showSubjects();
-    }   
+    }
 
-    public String showSubjects(){
-        StringBuilder subjectsBuilder = new StringBuilder(); 
+    public String showSubjects() {
+        StringBuilder subjectsBuilder = new StringBuilder();
         for (Subject subject : subjects) {
-            subjectsBuilder.append(subject.getSubjectName()).append("| ID: "+subject.getIdSubject()+"| creditos: "+subject.getCredits()+" ").append("\n"); 
+            subjectsBuilder.append(subject.getSubjectName())
+                .append("| ID: " + subject.getIdSubject() + "| creditos: " + subject.getCredits() + " ")
+                .append("\n");
         }
-        return subjectsBuilder.toString(); 
-    }  
+        return subjectsBuilder.toString();
+    }
 
-    public String showCoursesOfSubject(String idSubject){
-        return getSubject(idSubject).showCourses(); 
-    }  
+    public String showCoursesOfSubject(String idSubject) {
+        return getSubject(idSubject).showCourses();
+    }
 
     public static void main(String[] args) {
-        University u = new University(); 
+        University u = new University();
         JOptionPane.showMessageDialog(null, u.showSubjects(), null, 0);
     }
 
-    public String showRegisterSubjects(String email){
-        StringBuilder subjectsBuilder = new StringBuilder(); 
+    public String showRegisterSubjects(String email) {
+        StringBuilder subjectsBuilder = new StringBuilder();
         for (Subject sub : getStudent(email).getSubjects()) {
-            subjectsBuilder.append(sub.getSubjectName()+" Grupo: "+sub.getCourses().get(1).getIdCourse()).append("\n"); 
+            subjectsBuilder.append(sub.getSubjectName() + " Grupo: "
+                    + sub.getCourses().get(1).getIdCourse())
+                    .append("\n");
         }
-        return subjectsBuilder.toString(); 
+        return subjectsBuilder.toString();
     }
-
 }
