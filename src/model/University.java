@@ -131,7 +131,12 @@ public class University {
         return subjectsBuilder.toString();
     }
 
-    public String showCoursesOfSubject(String idSubject) {
+    public String showCoursesOfSubject(String idSubject) throws MateriaNoExisteException{
+         if (getSubject(idSubject) == null) {
+            throw new MateriaNoExisteException(
+                "Materia con código '" + idSubject + "' no existe. Intente de nuevo."
+            );
+        }
         return getSubject(idSubject).showCourses();
     }
 

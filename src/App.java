@@ -47,9 +47,10 @@ public class App {
                             case "1": // Inscribir materia
                                 String idSubject = JOptionPane.showInputDialog(
                                         "Ingrese el código de la materia: \n" + u.showSubjects());
-                                String idCourse = JOptionPane.showInputDialog(
-                                        "Ingrese el grupo de la materia: \n" + u.showCoursesOfSubject(idSubject));
+                                String idCourse = "";
                                 try {
+                                    idCourse = JOptionPane.showInputDialog(
+                                            "Ingrese el grupo de la materia: \n" + u.showCoursesOfSubject(idSubject));
                                     JOptionPane.showMessageDialog(null,
                                             u.registerSubject(idSubject, idCourse, email));
                                 } catch (ErroresUniversidad.MateriaNoExisteException e) {
@@ -100,4 +101,3 @@ public class App {
         } while (!op.equals("3"));
     }
 }
-
