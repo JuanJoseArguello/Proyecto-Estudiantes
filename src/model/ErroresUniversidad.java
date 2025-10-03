@@ -1,9 +1,6 @@
 package model;
 
-/**
- * Contiene excepciones personalizadas para el sistema universitario.
- * Todas las excepciones se agrupan aquí para centralizar su manejo.
- */
+
 public class ErroresUniversidad {
 
     /**
