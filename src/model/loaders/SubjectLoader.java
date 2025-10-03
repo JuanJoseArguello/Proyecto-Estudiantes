@@ -4,11 +4,21 @@ import java.io.FileReader;
 import java.lang.reflect.Array;
 import java.time.LocalDate;
 import java.util.ArrayList;
-
 import model.Course;
 import model.Subject;
 
+/**
+ * Clase que carga a las materias desde Persistence/Subjects.txt
+ * @autor Juan José Argüello
+ * @version 1.0
+ */
+
 public class SubjectLoader {
+    /**
+     * Lee el txt de materias y lo guarda en un array    
+     * @param ruta del txt.
+     * @return un arraylist de objetos Subject
+     */
     public static ArrayList<Subject> loadSubjects(String pathFile){
         ArrayList<Subject> subjects = new ArrayList<>(); 
         
