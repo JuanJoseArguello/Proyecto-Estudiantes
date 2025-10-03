@@ -1,13 +1,26 @@
 import javax.swing.JOptionPane;
 import model.University;
 import model.ErroresUniversidad; // Importa tus excepciones personalizadas
-
+/**
+ * Clase principal ejecutable
+ * @autor Juan José Argüello
+ * @version 1.0
+ */
 public class App {
+    /** Instancia de la universidad */
     private static University u = new University();
+
+    /**
+     * Método principal que inicia la aplicación
+     * @param args Argumentos de línea de comandos
+     */
 
     public static void main(String[] args) {
         menu();
     }
+    /**
+     * Muestra el menú principal y maneja la interacción del usuario
+     */
 
     public static void menu() {
         String op = "";
