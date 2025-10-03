@@ -8,26 +8,46 @@ import model.loaders.TeacherLoader;
 import model.ErroresUniversidad.MateriaNoExisteException;
 import model.ErroresUniversidad.SinMateriasInscritasException;
 
+/**
+ * Clase que representa una universidad en el sistema académico.
+ * Contiene listas de asignaturas, estudiantes y profesores, y proporciona métodos para gestionar estas entidades.
+ * @version 1.0
+ * @author Juan Argüello
+ */
+
 public class University {
 
-    // atributos:
+    /** Lista de asignaturas de la universidad */
     ArrayList<Subject> subjects;
+    /** Lista de estudiantes de la universidad */
     ArrayList<Student> students;
+    /** Lista de profesores de la universidad */
     ArrayList<Teacher> teachers;
 
-    // constructor:
+    /** 
+     * Crea una nueva instancia de Universidad y carga los datos desde archivos.
+     */
     public University() {
         this.subjects = SubjectLoader.loadSubjects("src/Persistence/Subjects.txt");
         this.students = StudentLoader.loadStudents("src/Persistence/Students.txt");
         this.teachers = TeacherLoader.loadTeachers("src/Persistence/Teachers.txt");
     }
 
-    // métodos:
-
+    /**
+     * Método que devuelve la lista de asignaturas de la universidad.
+     * 
+     * @return Lista de asignaturas de la universidad.
+     */
     public ArrayList<Subject> getSubjects() {
         return subjects;
     }
-
+    /** 
+     * Verifica si un estudiante con un correo y contraseña existe en la universidad.
+     * 
+     * @param email Correo del estudiante.
+     * @param password Contraseña del estudiante.
+     * @return Verdadero si existe, falso en caso contrario.
+    */
     public Boolean searchEmailAndPassword(String email, String password) {
         for (Student s : students) {
             if (s != null && s.getMail().equals(email) && s.getPassword().equals(password)) {
@@ -36,7 +56,11 @@ public class University {
         }
         return false;
     }
-
+    /** 
+     * Verifica si un profesor con un correo y contraseña existe en la universidad.
+     * @param email Correo del profesor.
+     * @param password Contraseña del profesor.
+    */
     public void searchEmailAndPasswordTeacher(String email, String password) {
         for (Teacher t : teachers) {
             if (t.getMail().equals(email) && t.getPassword().equals(password)) {
@@ -46,7 +70,11 @@ public class University {
         }
         javax.swing.JOptionPane.showMessageDialog(null, "Profesor no encontrado.");
     }
-
+    /** 
+     * Obtiene un estudiante por su correo electrónico.
+     * @param email Correo electrónico del estudiante.
+     * @return Estudiante con el correo electrónico indicado.
+    */
     public Student getStudent(String email) {
         for (Student s : students) {
             if (email != null && email.equals(s.getMail())) {
@@ -55,7 +83,11 @@ public class University {
         }
         return null;
     }
-
+    /** 
+     * Obtiene un profesor por su correo electrónico.
+     * @param email Correo electrónico del profesor.
+     * @return Profesor con el correo electrónico indicado.
+    */
     public Teacher getTeacher(String email) {
         for (Teacher t : teachers) {
             if (email != null && email.equals(t.getMail())) {
@@ -64,7 +96,11 @@ public class University {
         }
         return null;
     }
-
+    /**
+     * Obtiene una asignatura por su ID.
+     * @param idSubject ID de la asignatura.
+     * @return Asignatura con el ID indicado.
+     */
     public Subject getSubject(String idSubject) {
         for (Subject subject : subjects) {
             if (idSubject != null && idSubject.equals(subject.getIdSubject())) {
