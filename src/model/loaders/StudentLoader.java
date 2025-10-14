@@ -2,9 +2,15 @@
 
 package model.loaders;
 import java.io.BufferedReader;
+import java.io.FileNotFoundException;
 import java.io.FileReader;
+import java.io.IOException;
+import java.time.DateTimeException;
 import java.time.LocalDate;
 import java.util.ArrayList;
+
+import javax.swing.JOptionPane;
+
 import model.Student;
 
 /**
@@ -35,8 +41,18 @@ public class StudentLoader {
                 students.add(new Student(name, id, mail, password,  birthDate)); 
             }
             
+        } catch (FileNotFoundException e) {
+            JOptionPane.showMessageDialog(null, "Archivo no encontrado: "+e.getMessage());
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(null, "Error leyendo el archivo en estudiante: "+e.getMessage());
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(null, "Error de formato numérico en estudiante: "+e.getMessage());
+        } catch (DateTimeException e) {
+            JOptionPane.showMessageDialog(null, "Error de formato de fecha en estudiante: "+e.getMessage());
+        } catch (SecurityException se) {
+            JOptionPane.showMessageDialog(null, "Permiso denegado al leer el archivo: " + se.getMessage());
         } catch (Exception e) {
-            System.out.println("Error leyendo el archivo en estudiante: "+e.getMessage());
+            JOptionPane.showMessageDialog(null, "Error inesperado: "+e.getMessage());
         }
         return students; 
     } 
