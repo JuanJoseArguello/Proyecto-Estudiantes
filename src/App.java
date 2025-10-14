@@ -1,116 +1,211 @@
 import javax.swing.JOptionPane;
 import model.University;
-import model.ErroresUniversidad; // Importa tus excepciones personalizadas
+import model.ErroresUniversidad;
+
 /**
  * Clase principal ejecutable
- * @autor Juan José Argüello
- * @version 1.0
+ * @autor Juan Jose Arguello
+ * @version 1.1
  */
 public class App {
+
     /** Instancia de la universidad */
     private static University u = new University();
 
     /**
-     * Método principal que inicia la aplicación
-     * @param args Argumentos de línea de comandos
+     * Metodo principal que inicia la aplicacion
+     * @param args Argumentos de linea de comandos
      */
-
     public static void main(String[] args) {
-        menu();
+        try {
+            menu();
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null,
+                "Ocurrio un error inesperado: " + e.getMessage(),
+                "Error fatal",
+                JOptionPane.ERROR_MESSAGE);
+        }
     }
-    /**
-     * Muestra el menú principal y maneja la interacción del usuario
-     */
 
+    /**
+     * Muestra el menu principal y maneja la interaccion del usuario
+     */
     public static void menu() {
         String op = "";
         do {
-            String options = """
-                    Eliga como desea ingresar:
-                    1. Como estudiante.
-                    2. Como profesor.
-                    3. Salir.
-                    """;
-            op = JOptionPane.showInputDialog(options);
+            try {
+                String options = """
+                        Elija como desea ingresar:
+                        1. Como estudiante.
+                        2. Como profesor.
+                        3. Salir.
+                        """;
+                op = JOptionPane.showInputDialog(options);
+                if (op == null) break;
 
-            switch (op) {
-                case "1": // Ingreso como estudiante
-                    String email = JOptionPane.showInputDialog("Ingrese el email");
-                    String password = JOptionPane.showInputDialog("Ingrese la contraseña");
-
-                    if (u.searchEmailAndPassword(email, password)) {
-                        JOptionPane.showMessageDialog(null, "Ingreso completado");
-                    } else {
-                        JOptionPane.showMessageDialog(null, "Contraseña o Usuario incorrectos");
+                switch (op) {
+                    case "1":
+                        loginEstudiante();
                         break;
-                    }
-
-                    String op1 = "";
-                    do {
-                        String options1 = """
-                                Seleccione una acción:
-                                1. Inscribir materia
-                                2. Cancelar materia
-                                3. Ver cursos inscritos
-                                4. Volver
-                                """;
-                        op1 = JOptionPane.showInputDialog(options1);
-
-                        switch (op1) {
-                            case "1": // Inscribir materia
-                                String idSubject = JOptionPane.showInputDialog(
-                                        "Ingrese el código de la materia: \n" + u.showSubjects());
-                                String idCourse = "";
-                                try {
-                                    idCourse = JOptionPane.showInputDialog(
-                                            "Ingrese el grupo de la materia: \n" + u.showCoursesOfSubject(idSubject));
-                                    JOptionPane.showMessageDialog(null,
-                                            u.registerSubject(idSubject, idCourse, email));
-                                } catch (ErroresUniversidad.MateriaNoExisteException e) {
-                                    JOptionPane.showMessageDialog(null, " Error: " + e.getMessage());
-                                }
-                                break;
-
-                            case "2": // Cancelar materia
-                                String idSubject1 = JOptionPane.showInputDialog(
-                                        "Ingrese el código de la materia: \n" + u.showSubjects());
-                                try {
-                                    JOptionPane.showMessageDialog(null,
-                                            u.cancelSubject(email, idSubject1));
-                                } catch (ErroresUniversidad.SinMateriasInscritasException e) {
-                                    JOptionPane.showMessageDialog(null, " Error: " + e.getMessage());
-                                }
-                                break;
-
-                            case "3": // Ver cursos inscritos
-                                JOptionPane.showMessageDialog(null, u.showRegisterSubjects(email));
-                                break;
-
-                            case "4":
-                                JOptionPane.showMessageDialog(null, "Regresando...");
-                                break;
-
-                            default:
-                                JOptionPane.showMessageDialog(null, "Opción inválida");
-                                break;
-                        }
-                    } while (!op1.equals("4"));
-                    break;
-
-                case "2": // Ingreso como profesor
-                    String emailTeacher = JOptionPane.showInputDialog("Ingrese el email");
-                    String passwordTeacher = JOptionPane.showInputDialog("Ingrese la contraseña");
-                    u.searchEmailAndPasswordTeacher(emailTeacher, passwordTeacher);
-                    break;
-
-                case "3":
-                    JOptionPane.showMessageDialog(null, "Cerrando el programa...");
-                    break;
-
-                default:
-                    JOptionPane.showMessageDialog(null, "Opción inválida");
-                    break;
+                    case "2":
+                        loginProfesor();
+                        break;
+                    case "3":
+                        JOptionPane.showMessageDialog(null, "Cerrando el programa...");
+                        break;
+                    default:
+                        JOptionPane.showMessageDialog(null, "Opcion invalida");
+                        break;
+                }
+            } catch (Exception e) {
+                JOptionPane.showMessageDialog(null,
+                    "Error general en el menu: " + e.getMessage(),
+                    "Error",
+                    JOptionPane.WARNING_MESSAGE);
             }
-        } while (!op.equals("3"));
+        } while (!"3".equals(op));
+    }
+
+    /**
+     * Maneja el ingreso y menu de estudiantes
+     */
+    private static void loginEstudiante() {
+        try {
+            String email = JOptionPane.showInputDialog("Ingrese el email");
+            if (email == null || email.isEmpty()) return;
+
+            String password = JOptionPane.showInputDialog("Ingrese la contrasena");
+            if (password == null || password.isEmpty()) return;
+
+            if (!u.searchEmailAndPassword(email, password)) {
+                JOptionPane.showMessageDialog(null, "Contrasena o usuario incorrectos");
+                return;
+            }
+
+            JOptionPane.showMessageDialog(null, "Ingreso completado");
+            menuEstudiante(email);
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null,
+                "Error en el ingreso de estudiante: " + e.getMessage(),
+                "Error",
+                JOptionPane.WARNING_MESSAGE);
+        }
+    }
+
+    /**
+     * Menu de opciones del estudiante
+     */
+    private static void menuEstudiante(String email) {
+        String op1 = "";
+        do {
+            try {
+                String options1 = """
+                        Seleccione una accion:
+                        1. Inscribir materia
+                        2. Cancelar materia
+                        3. Ver cursos inscritos
+                        4. Volver
+                        """;
+                op1 = JOptionPane.showInputDialog(options1);
+                if (op1 == null) break;
+
+                switch (op1) {
+                    case "1":
+                        inscribirMateria(email);
+                        break;
+                    case "2":
+                        cancelarMateria(email);
+                        break;
+                    case "3":
+                        JOptionPane.showMessageDialog(null, u.showRegisterSubjects(email));
+                        break;
+                    case "4":
+                        JOptionPane.showMessageDialog(null, "Regresando...");
+                        break;
+                    default:
+                        JOptionPane.showMessageDialog(null, "Opcion invalida");
+                        break;
+                }
+            } catch (Exception e) {
+                JOptionPane.showMessageDialog(null,
+                    "Error en el menu de estudiante: " + e.getMessage(),
+                    "Error",
+                    JOptionPane.WARNING_MESSAGE);
+            }
+        } while (!"4".equals(op1));
+    }
+
+    /**
+     * Permite inscribir una materia con manejo de excepciones personalizadas
+     */
+    private static void inscribirMateria(String email) {
+        try {
+            String idSubject = JOptionPane.showInputDialog(
+                    "Ingrese el codigo de la materia:\n" + u.showSubjects());
+            if (idSubject == null || idSubject.isEmpty()) return;
+
+            String idCourse = JOptionPane.showInputDialog(
+                    "Ingrese el grupo de la materia:\n" + u.showCoursesOfSubject(idSubject));
+            if (idCourse == null || idCourse.isEmpty()) return;
+
+            JOptionPane.showMessageDialog(null, u.registerSubject(idSubject, idCourse, email));
+
+        } catch (ErroresUniversidad.MateriaNoExisteException e) {
+            JOptionPane.showMessageDialog(null,
+                "Error: " + e.getMessage(),
+                "Materia no encontrada",
+                JOptionPane.ERROR_MESSAGE);
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null,
+                "Error al inscribir materia: " + e.getMessage(),
+                "Error",
+                JOptionPane.WARNING_MESSAGE);
+        }
+    }
+
+    /**
+     * Permite cancelar una materia con manejo de excepciones personalizadas
+     */
+    private static void cancelarMateria(String email) {
+        try {
+            String idSubject1 = JOptionPane.showInputDialog(
+                    "Ingrese el codigo de la materia:\n" + u.showSubjects());
+            if (idSubject1 == null || idSubject1.isEmpty()) return;
+
+            JOptionPane.showMessageDialog(null, u.cancelSubject(email, idSubject1));
+
+        } catch (ErroresUniversidad.SinMateriasInscritasException e) {
+            JOptionPane.showMessageDialog(null,
+                "Error: " + e.getMessage(),
+                "Sin materias inscritas",
+                JOptionPane.WARNING_MESSAGE);
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null,
+                "Error al cancelar materia: " + e.getMessage(),
+                "Error",
+                JOptionPane.WARNING_MESSAGE);
+        }
+    }
+
+    /**
+     * Maneja el ingreso de profesores
+     */
+    private static void loginProfesor() {
+        try {
+            String emailTeacher = JOptionPane.showInputDialog("Ingrese el email");
+            if (emailTeacher == null || emailTeacher.isEmpty()) return;
+
+            String passwordTeacher = JOptionPane.showInputDialog("Ingrese la contrasena");
+            if (passwordTeacher == null || passwordTeacher.isEmpty()) return;
+
+            u.searchEmailAndPasswordTeacher(emailTeacher, passwordTeacher);
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null,
+                "Error en el ingreso del profesor: " + e.getMessage(),
+                "Error",
+                JOptionPane.WARNING_MESSAGE);
+        }
     }
 }
+

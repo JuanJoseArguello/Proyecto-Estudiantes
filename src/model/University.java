@@ -191,7 +191,7 @@ public class University {
         } catch (IndexOutOfBoundsException e) {
             JOptionPane.showMessageDialog(
                     null,
-                    "Índice fuera de rango al acceder a la lista de cursos.",
+                    "Indice fuera de rango al acceder a la lista de cursos.",
                     "Error de índice",
                     JOptionPane.WARNING_MESSAGE);
         }
