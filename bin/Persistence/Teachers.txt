@@ -1,6 +1,0 @@
-Vidal,123455,vidal@gmail.com,1234,Programming
-Martínez,123456,martinez@gmail.com,C3D4,Mathematics
-Gómez,123457,gomez@gmail.com,E5F6,Physics
-Fernández,123458,fernandez@gmail.com,G7H8,Chemistry
-Ramírez,123459,ramirez@gmail.com,I9J0,History
-Torres,123460,torres@gmail.com,K1L2,Literature

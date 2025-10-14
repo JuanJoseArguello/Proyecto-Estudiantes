@@ -1,0 +1,7 @@
+﻿# Ignorar archivos compilados de Java
+*.class
+
+# Ignorar carpetas de salida comunes
+/bin/
+/out/
+/target/
