@@ -10,9 +10,13 @@ import model.ErroresUniversidad.SinMateriasInscritasException;
 
 /**
  * Clase que representa una universidad en el sistema académico.
+<<<<<<< HEAD
  * Contiene listas de asignaturas, estudiantes y profesores, y proporciona
  * métodos para gestionar estas entidades.
  * 
+=======
+ * Contiene listas de asignaturas, estudiantes y profesores, y proporciona métodos para gestionar estas entidades.
+>>>>>>> 791e0326afe69a23e898676e00a6e1a6252ed1c2
  * @version 1.0
  * @author Juan Argüello
  */
@@ -26,7 +30,11 @@ public class University {
     /** Lista de profesores de la universidad */
     ArrayList<Teacher> teachers;
 
+<<<<<<< HEAD
     /**
+=======
+    /** 
+>>>>>>> 791e0326afe69a23e898676e00a6e1a6252ed1c2
      * Crea una nueva instancia de Universidad y carga los datos desde archivos.
      */
     public University() {
@@ -52,6 +60,7 @@ public class University {
     public ArrayList<Subject> getSubjects() {
         return subjects;
     }
+<<<<<<< HEAD
 
     /**
      * Verifica si un estudiante con un correo y contraseña existe en la
@@ -61,6 +70,15 @@ public class University {
      * @param password Contraseña del estudiante.
      * @return Verdadero si existe, falso en caso contrario.
      */
+=======
+    /** 
+     * Verifica si un estudiante con un correo y contraseña existe en la universidad.
+     * 
+     * @param email Correo del estudiante.
+     * @param password Contraseña del estudiante.
+     * @return Verdadero si existe, falso en caso contrario.
+    */
+>>>>>>> 791e0326afe69a23e898676e00a6e1a6252ed1c2
     public Boolean searchEmailAndPassword(String email, String password) {
         try {
             for (Student s : students) {
@@ -77,6 +95,7 @@ public class University {
         }
         return false;
     }
+<<<<<<< HEAD
 
     /**
      * Verifica si un profesor con un correo y contraseña existe en la universidad.
@@ -84,6 +103,13 @@ public class University {
      * @param email    Correo del profesor.
      * @param password Contraseña del profesor.
      */
+=======
+    /** 
+     * Verifica si un profesor con un correo y contraseña existe en la universidad.
+     * @param email Correo del profesor.
+     * @param password Contraseña del profesor.
+    */
+>>>>>>> 791e0326afe69a23e898676e00a6e1a6252ed1c2
     public void searchEmailAndPasswordTeacher(String email, String password) {
         try {
             for (Teacher t : teachers) {
@@ -102,6 +128,7 @@ public class University {
                     JOptionPane.WARNING_MESSAGE);
         }
     }
+<<<<<<< HEAD
 
     /**
      * Obtiene un estudiante por su correo electrónico.
@@ -109,6 +136,13 @@ public class University {
      * @param email Correo electrónico del estudiante.
      * @return Estudiante con el correo electrónico indicado.
      */
+=======
+    /** 
+     * Obtiene un estudiante por su correo electrónico.
+     * @param email Correo electrónico del estudiante.
+     * @return Estudiante con el correo electrónico indicado.
+    */
+>>>>>>> 791e0326afe69a23e898676e00a6e1a6252ed1c2
     public Student getStudent(String email) {
         try {
             for (Student s : students) {
@@ -125,6 +159,7 @@ public class University {
         }
         return null;
     }
+<<<<<<< HEAD
 
     /**
      * Obtiene un profesor por su correo electrónico.
@@ -132,6 +167,13 @@ public class University {
      * @param email Correo electrónico del profesor.
      * @return Profesor con el correo electrónico indicado.
      */
+=======
+    /** 
+     * Obtiene un profesor por su correo electrónico.
+     * @param email Correo electrónico del profesor.
+     * @return Profesor con el correo electrónico indicado.
+    */
+>>>>>>> 791e0326afe69a23e898676e00a6e1a6252ed1c2
     public Teacher getTeacher(String email) {
         try {
             for (Teacher t : teachers) {
@@ -148,10 +190,15 @@ public class University {
         }
         return null;
     }
+<<<<<<< HEAD
 
     /**
      * Obtiene una asignatura por su ID.
      * 
+=======
+    /**
+     * Obtiene una asignatura por su ID.
+>>>>>>> 791e0326afe69a23e898676e00a6e1a6252ed1c2
      * @param idSubject ID de la asignatura.
      * @return Asignatura con el ID indicado.
      */
