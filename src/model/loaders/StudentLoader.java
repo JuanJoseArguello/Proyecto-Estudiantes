@@ -8,8 +8,17 @@ import java.util.ArrayList;
 import javax.swing.JOptionPane;
 import model.Student;
 
+/** Cargador de estudiantes desde un archivo txt 
+ * @autor Juan José Argüello
+ * @version 1.0
+*/
+
 public class StudentLoader {
 
+    /** Carga los estudiantes desde un archivo txt
+     * @param pathFile ruta del archivo
+     * @return lista de estudiantes cargados
+     */
     public static ArrayList<Student> loadStudents(String pathFile) {
         ArrayList<Student> students = new ArrayList<>();
 

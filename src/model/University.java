@@ -154,7 +154,7 @@ public class University {
         } catch (NullPointerException e) {
             JOptionPane.showMessageDialog(
                     null,
-                    "Lista de materias no inicializada o dato nulo.",
+                    "dato nulo.",
                     "Error de acceso a datos",
                     JOptionPane.WARNING_MESSAGE);
         }

@@ -10,8 +10,16 @@ import javax.swing.JOptionPane;
 
 import model.Teacher;
 
+/** Cargador de profesores desde un archivo txt 
+ * @autor Juan José Argüello
+ * @version 1.0
+*/
 public class TeacherLoader {
 
+    /** Carga los profesores desde un archivo txt
+     * @param pathFile ruta del archivo
+     * @return lista de profesores cargados
+     */
     public static ArrayList<Teacher> loadTeachers(String pathFile) {
         ArrayList<Teacher> teachers = new ArrayList<>();
 

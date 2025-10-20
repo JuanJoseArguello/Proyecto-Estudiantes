@@ -1,3 +1,4 @@
+package VIEW;
 import javax.swing.JOptionPane;
 import model.University;
 import model.ErroresUniversidad;

@@ -8,8 +8,16 @@ import javax.swing.JOptionPane;
 import model.Subject;
 import model.Course;
 
+/** Cargador de materias desde un archivo txt 
+ * @autor Juan José Argüello
+ * @version 1.0
+*/
 public class SubjectLoader {
 
+    /** Carga las materias desde un archivo txt
+     * @param pathFile ruta del archivo
+     * @return lista de materias cargadas
+     */
     public static ArrayList<Subject> loadSubjects(String pathFile) {
         ArrayList<Subject> subjects = new ArrayList<>();
 
